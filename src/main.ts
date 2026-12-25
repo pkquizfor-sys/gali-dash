@@ -23,8 +23,8 @@ function bootstrap(): void {
     bestScore: stats.bestByMode[stats.lastMode],
   });
 
-  const sceneMgr = createSceneManager(canvas);
   const textures = createTextureLibrary();
+  const sceneMgr = createSceneManager(canvas, textures);
   const world = new RushWorld(sceneMgr.scene, textures);
 
   const triggerAction = (kind: 'left' | 'right' | 'horn') => {
@@ -149,7 +149,7 @@ function bootstrap(): void {
     lastTime = now;
     visualTime += rawDt;
 
-    // Simple frame-time governor: downgrade DPR gently if rolling average > 28ms
+    // Simple frame-time governor: downgrade DPR & shadow map gently if rolling average > 28ms
     frameSamples.push(rawDt * 1000);
     if (frameSamples.length >= 60) {
       const avg = frameSamples.reduce((a, b) => a + b, 0) / frameSamples.length;
@@ -169,7 +169,7 @@ function bootstrap(): void {
     processEvents();
     const snap = engine.getSnapshot();
     sound.updateEngine(snap.speed, snap.phase === 'playing');
-    world.sync(snap, sceneMgr.camera, visualTime);
+    world.sync(snap, sceneMgr.camera, visualTime, sceneMgr.scene);
     sceneMgr.renderer.render(sceneMgr.scene, sceneMgr.camera);
     hud.update(snap);
     touch.setVisible(snap.phase === 'playing');
