@@ -1,0 +1,23 @@
+{
+  "name": "gali-dash",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Original stylized 3D Indian market scooter dodge game inspired by viral browser arcade hits.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}
