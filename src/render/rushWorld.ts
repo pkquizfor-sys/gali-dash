@@ -133,9 +133,24 @@ export class RushWorld {
     this.scooter.body.position.y = p.bumpTimer > 0 ? Math.abs(Math.sin(elapsedVisualTime * 30)) * 0.14 : speedBob;
     this.scooter.body.rotation.z = p.tilt;
     this.scooter.body.rotation.y = p.tilt * 0.25;
-    // Expressive rider leans slightly deeper than chassis
-    this.scooter.riderTorso.rotation.z = p.tilt * 0.42;
-    this.scooter.riderTorso.rotation.x = p.boostTimer > 0 ? 0.12 : 0;
+    // Expressive rider leans slightly deeper than chassis + turns handlebars & helmet into turns
+    this.scooter.riderTorso.rotation.z = p.tilt * 0.48;
+    this.scooter.riderTorso.rotation.x = p.boostTimer > 0 ? 0.14 : 0;
+    this.scooter.handleGroup.rotation.y = p.tilt * 0.65;
+    this.scooter.headGroup.rotation.y = p.tilt * 0.52;
+    this.scooter.headGroup.rotation.z = -p.tilt * 0.18;
+
+    // Speed-reactive fluttering saffron scarf!
+    const flutterFreq = 10 + snapshot.speed * 0.35;
+    const flutterAmp = 0.18 + Math.min(0.28, snapshot.speed * 0.008);
+    this.scooter.scarfSegments.forEach((seg, idx) => {
+      seg.rotation.x =
+        (idx === 0 ? Math.PI / 2 + 0.18 : 0) +
+        Math.sin(elapsedVisualTime * flutterFreq - idx * 1.1) * flutterAmp;
+      seg.rotation.z =
+        p.tilt * (0.45 + idx * 0.28) +
+        Math.cos(elapsedVisualTime * (flutterFreq * 0.7) - idx) * (flutterAmp * 0.55);
+    });
 
     const wheelSpin = snapshot.speed * 0.085;
     this.scooter.wheelFront.rotation.x -= wheelSpin;

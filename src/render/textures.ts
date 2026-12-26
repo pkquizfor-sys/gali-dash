@@ -35,6 +35,9 @@ export interface TextureLibrary {
   walls: THREE.CanvasTexture[];
   signs: THREE.CanvasTexture[];
   autoBackPlate: THREE.CanvasTexture;
+  scooterPlate: THREE.CanvasTexture;
+  courierBag: THREE.CanvasTexture;
+  zebraCrossing: THREE.CanvasTexture;
   shadowBlob: THREE.CanvasTexture;
   dustPuff: THREE.CanvasTexture;
   stripeAwnings: THREE.CanvasTexture[];
@@ -496,6 +499,107 @@ function createDustPuffTexture(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(canvas);
 }
 
+function createScooterPlateTexture(): THREE.CanvasTexture {
+  const [canvas, ctx] = makeCanvas(192, 80);
+  ctx.fillStyle = '#fffbeb';
+  ctx.fillRect(0, 0, 192, 80);
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(3, 3, 186, 74);
+  ctx.fillStyle = '#0284c7';
+  ctx.fillRect(6, 6, 28, 68);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 13px "Trebuchet MS", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('IN', 20, 42);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '900 32px "Trebuchet MS", monospace';
+  ctx.fillText('GD 07', 110, 42);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createCourierBagTexture(): THREE.CanvasTexture {
+  const [canvas, ctx] = makeCanvas(256, 280);
+  // Rich saffron-amber canvas delivery pack
+  const grad = ctx.createLinearGradient(0, 0, 0, 280);
+  grad.addColorStop(0, '#fb923c');
+  grad.addColorStop(1, '#ea580c');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 280);
+
+  // Dark teal stitched top flap
+  ctx.fillStyle = '#0f766e';
+  ctx.fillRect(0, 0, 256, 66);
+  ctx.strokeStyle = '#fef3c7';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.moveTo(8, 56);
+  ctx.lineTo(248, 56);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Crisp emblem circle + "GD" badge
+  ctx.fillStyle = '#fff8eb';
+  ctx.strokeStyle = '#17192d';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(128, 134, 46, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#17192d';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 34px "Trebuchet MS", sans-serif';
+  ctx.fillText('GD', 128, 126);
+  ctx.fillStyle = '#ea580c';
+  ctx.font = '900 13px "Trebuchet MS", sans-serif';
+  ctx.fillText('EXPRESS', 128, 152);
+
+  // Bright reflective chevron safety strip at bottom
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(14, 210, 228, 30);
+  ctx.fillStyle = '#facc15';
+  for (let x = -20; x < 260; x += 38) {
+    ctx.beginPath();
+    ctx.moveTo(x, 210);
+    ctx.lineTo(x + 18, 210);
+    ctx.lineTo(x + 4, 240);
+    ctx.lineTo(x - 14, 240);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  ctx.strokeStyle = '#17192d';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(4, 4, 248, 272);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createZebraCrossingTexture(): THREE.CanvasTexture {
+  const [canvas, ctx] = makeCanvas(512, 128);
+  ctx.clearRect(0, 0, 512, 128);
+  const rand = seededRand(777);
+  for (let x = 22; x < 490; x += 68) {
+    ctx.fillStyle = 'rgba(248, 244, 232, 0.72)';
+    ctx.fillRect(x, 12, 38, 104);
+    // Scuffed tire wear streaks
+    for (let s = 0; s < 14; s++) {
+      ctx.clearRect(x + rand() * 34, 12 + rand() * 96, 6 + rand() * 8, 4);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export function createTextureLibrary(): TextureLibrary {
   const skyDome = createSkyDomeTexture();
   const { color: road, bump: roadBump } = createRoadTextures();
@@ -506,6 +610,9 @@ export function createTextureLibrary(): TextureLibrary {
   const walls = WALL_COLORS.map((hex, i) => createWallTexture(hex, 500 + i * 37));
   const signs = SIGN_DATA.map(createSignTexture);
   const autoBackPlate = createAutoBackPlateTexture();
+  const scooterPlate = createScooterPlateTexture();
+  const courierBag = createCourierBagTexture();
+  const zebraCrossing = createZebraCrossingTexture();
   const shadowBlob = createShadowBlobTexture();
   const dustPuff = createDustPuffTexture();
   const stripeAwnings = [
@@ -527,6 +634,9 @@ export function createTextureLibrary(): TextureLibrary {
     walls,
     signs,
     autoBackPlate,
+    scooterPlate,
+    courierBag,
+    zebraCrossing,
     shadowBlob,
     dustPuff,
     stripeAwnings,
@@ -540,6 +650,9 @@ export function createTextureLibrary(): TextureLibrary {
       shutterBump.dispose();
       wallBump.dispose();
       autoBackPlate.dispose();
+      scooterPlate.dispose();
+      courierBag.dispose();
+      zebraCrossing.dispose();
       shadowBlob.dispose();
       dustPuff.dispose();
       walls.forEach((w) => w.dispose());

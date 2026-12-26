@@ -317,6 +317,21 @@ export function createMarketKit(textures: TextureLibrary): MarketKit {
     road.receiveShadow = true;
     group.add(road);
 
+    // Occasional faded zebra crossing for extra Indian bazaar realism & speed cues
+    if (index % 3 === 1) {
+      const zebra = new THREE.Mesh(
+        new THREE.PlaneGeometry(roadWidth - 0.6, 2.5),
+        new THREE.MeshBasicMaterial({
+          map: textures.zebraCrossing,
+          transparent: true,
+          depthWrite: false,
+        }),
+      );
+      zebra.rotation.x = -Math.PI / 2;
+      zebra.position.set(0, 0.015, 2.5);
+      group.add(zebra);
+    }
+
     // Sidewalks + iconic yellow/black painted curb blocks
     for (const side of [-1, 1] as const) {
       const sw = new THREE.Mesh(sidewalkGeo, sidewalkMat);

@@ -11,6 +11,10 @@ export interface TouchController {
   destroy: () => void;
 }
 
+const LEFT_SVG = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`;
+const RIGHT_SVG = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
+const HORN_SVG = `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13h5l9-6v18l-9-6H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z" fill="currentColor"/><path d="M23 11.5c1.8 1.2 2.8 2.8 2.8 4.5s-1 3.3-2.8 4.5"/><path d="M26 8c2.6 2 4 4.8 4 8s-1.4 6-4 8"/></svg>`;
+
 export function createTouchControls(
   canvas: HTMLElement,
   callbacks: TouchControlCallbacks,
@@ -20,15 +24,15 @@ export function createTouchControls(
   wrap.innerHTML = `
     <div class="steer-pads">
       <button type="button" class="pad-btn" data-dir="left" aria-label="Steer left">
-        <span aria-hidden="true">◀</span>
+        ${LEFT_SVG}
       </button>
       <button type="button" class="pad-btn" data-dir="right" aria-label="Steer right">
-        <span aria-hidden="true">▶</span>
+        ${RIGHT_SVG}
       </button>
     </div>
     <button type="button" class="horn-btn" aria-label="Honk horn">
       <span class="horn-ring"></span>
-      <span class="horn-icon" aria-hidden="true">📣</span>
+      <span class="horn-icon">${HORN_SVG}</span>
       <span class="horn-label">HORN</span>
     </button>
   `;
